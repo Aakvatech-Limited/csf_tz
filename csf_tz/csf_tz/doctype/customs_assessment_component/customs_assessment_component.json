@@ -1,0 +1,177 @@
+{
+ "doctype": "DocType",
+ "name": "Customs Assessment Component",
+ "module": "CSF TZ",
+ "allow_rename": 1,
+ "istable": 1,
+ "editable_grid": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "engine": "InnoDB",
+ "grid_page_length": 50,
+ "custom": 0,
+ "fields": [
+  {
+   "fieldname": "layout_section_1",
+   "label": "Component Identification",
+   "fieldtype": "Section Break",
+   "collapsible": 0
+  },
+  {
+   "fieldname": "customs_item_number",
+   "label": "Customs Item Number",
+   "fieldtype": "Int",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "component_number",
+   "label": "Component Number",
+   "fieldtype": "Int",
+   "reqd": 1
+  },
+  {
+   "fieldname": "layout_column_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "item_code",
+   "label": "Item Code",
+   "fieldtype": "Link",
+   "options": "Item"
+  },
+  {
+   "fieldname": "uom",
+   "label": "UOM",
+   "fieldtype": "Link",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "layout_section_3",
+   "label": "Product Details",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "component_description",
+   "label": "Component Description",
+   "fieldtype": "Small Text",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "layout_column_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "model_specification",
+   "label": "Model Specification",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "layout_section_5",
+   "label": "Declared and Assessed Values",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "declared_qty",
+   "label": "Declared Qty",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "declared_unit_price",
+   "label": "Declared Unit Price",
+   "fieldtype": "Currency",
+   "options": "invoice_currency"
+  },
+  {
+   "fieldname": "declared_invoice_price",
+   "label": "Declared Invoice Price",
+   "fieldtype": "Currency",
+   "options": "invoice_currency"
+  },
+  {
+   "fieldname": "layout_column_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "assessed_qty",
+   "label": "Assessed Qty",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "assessed_unit_price",
+   "label": "Assessed Unit Price",
+   "fieldtype": "Currency",
+   "options": "invoice_currency"
+  },
+  {
+   "fieldname": "assessed_invoice_price",
+   "label": "Assessed Invoice Price",
+   "fieldtype": "Currency",
+   "options": "invoice_currency"
+  },
+  {
+   "fieldname": "layout_section_7",
+   "label": "Purchase Transaction Mapping",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "purchase_invoice",
+   "label": "Purchase Invoice",
+   "fieldtype": "Link",
+   "options": "Purchase Invoice"
+  },
+  {
+   "fieldname": "purchase_invoice_item_id",
+   "label": "Purchase Invoice Item ID",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "layout_column_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "purchase_receipt",
+   "label": "Purchase Receipt",
+   "fieldtype": "Link",
+   "options": "Purchase Receipt"
+  },
+  {
+   "fieldname": "purchase_receipt_item_id",
+   "label": "Purchase Receipt Item ID",
+   "fieldtype": "Data"
+  }
+ ],
+ "permissions": [],
+ "actions": [],
+ "links": [],
+ "states": [],
+ "field_order": [
+  "layout_section_1",
+  "customs_item_number",
+  "component_number",
+  "layout_column_2",
+  "item_code",
+  "uom",
+  "layout_section_3",
+  "component_description",
+  "layout_column_4",
+  "model_specification",
+  "layout_section_5",
+  "declared_qty",
+  "declared_unit_price",
+  "declared_invoice_price",
+  "layout_column_6",
+  "assessed_qty",
+  "assessed_unit_price",
+  "assessed_invoice_price",
+  "layout_section_7",
+  "purchase_invoice",
+  "purchase_invoice_item_id",
+  "layout_column_8",
+  "purchase_receipt",
+  "purchase_receipt_item_id"
+ ]
+}
