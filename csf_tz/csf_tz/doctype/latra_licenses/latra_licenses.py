@@ -80,6 +80,9 @@ class LatraLicenses(Document):
 
 @frappe.whitelist(methods=["POST"])
 def update_latra_records(force=0):
+	if not frappe.db.get_single_value("Latra Settings", "enabled"):
+		return {"message": "LATRA sync is disabled in Latra Settings."}
+
 	token = _get_token() or _refresh_token()
 
 	if not token:
@@ -114,6 +117,9 @@ def update_latra_records(force=0):
 
 @frappe.whitelist(methods=["POST"])
 def update_latra_offences(force=0):
+	if not frappe.db.get_single_value("Latra Settings", "enabled"):
+		return {"message": "LATRA sync is disabled in Latra Settings."}
+
 	plates = get_unique_vehicle_plates(
 		normalize_number_plate=normalize_number_plate,
 		is_valid_number_plate=is_valid_number_plate,
