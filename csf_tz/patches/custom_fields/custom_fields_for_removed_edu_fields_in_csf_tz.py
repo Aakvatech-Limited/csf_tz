@@ -73,13 +73,6 @@ def execute():
 		],
 		"Company": [
 			{
-				"fieldname": "default_item_tax_template",
-				"fieldtype": "Link",
-				"insert_after": "default_in_transit_warehouse",
-				"label": "Default Item Tax Template",
-				"options": "Item Tax Template",
-			},
-			{
 				"default": "0",
 				"fieldname": "max_records_in_dialog",
 				"fieldtype": "Int",
@@ -517,15 +510,6 @@ def execute():
 				"fieldtype": "Percent",
 				"insert_after": "update_stock",
 				"label": "Default Item Discount",
-			},
-			{
-				"fetch_from": "company.default_item_tax_template",
-				"fetch_if_empty": 1,
-				"fieldname": "default_item_tax_template",
-				"fieldtype": "Link",
-				"insert_after": "default_item_discount",
-				"label": "Default Item Tax Template",
-				"options": "Item Tax Template",
 			},
 			{
 				"fieldname": "section_break_80",
