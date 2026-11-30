@@ -1,4 +1,5 @@
 [pre_model_sync]
+csf_tz.patches.adopt_tra_customs_assessment
 
 [post_model_sync]
 
