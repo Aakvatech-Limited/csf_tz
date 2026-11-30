@@ -1,0 +1,1039 @@
+{
+ "doctype": "DocType",
+ "name": "TRA Customs Assessment",
+ "module": "CSF TZ",
+ "autoname": "field:tansad_number",
+ "naming_rule": "By fieldname",
+ "title_field": "supplier_name",
+ "allow_rename": 1,
+ "is_submittable": 1,
+ "editable_grid": 1,
+ "track_changes": 1,
+ "allow_import": 1,
+ "search_fields": "tansad_number,invoice_number,supplier_name,bill_of_lading",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "engine": "InnoDB",
+ "grid_page_length": 50,
+ "custom": 0,
+ "fields": [
+  {
+   "fieldname": "overview",
+   "label": "Overview",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "tax_summary",
+   "label": "Tax Summary",
+   "fieldtype": "HTML"
+  },
+  {
+   "fieldname": "assessment_details",
+   "label": "Assessment Details",
+   "fieldtype": "Section Break",
+   "collapsible": 0
+  },
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tansad_number",
+   "label": "TANSAD Number",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "tansad_date",
+   "label": "TANSAD Date",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "layout_column_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "declaration_type",
+   "label": "Declaration Type",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "clearance_plan",
+   "label": "Clearance Plan",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "number_of_items",
+   "label": "Number of Items",
+   "fieldtype": "Int"
+  },
+  {
+   "fieldname": "amended_from",
+   "label": "Amended From",
+   "fieldtype": "Link",
+   "options": "TRA Customs Assessment",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "layout_section_2",
+   "label": "Customs Office and Security",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "clearing_office_code",
+   "label": "Clearing Office Code",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "clearing_office_name",
+   "label": "Clearing Office Name",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "layout_column_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "security_account_number",
+   "label": "Security Account Number",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "layout_section_4",
+   "label": "Receipt and Reference",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "receipt_number",
+   "label": "Receipt Number",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "receipt_date",
+   "label": "Receipt Date",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "layout_column_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reference_number",
+   "label": "Reference Number",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "reference_date",
+   "label": "Reference Date",
+   "fieldtype": "Datetime"
+  },
+  {
+   "fieldname": "layout_section_6",
+   "label": "Source Document",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "assessment_stage",
+   "label": "Assessment Stage",
+   "fieldtype": "Select",
+   "options": "Awaiting Declaration\nDeclared\nAssessed",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "declaration_document",
+   "label": "Declaration PDF",
+   "fieldtype": "Attach"
+  },
+  {
+   "fieldname": "assessment_document",
+   "label": "Assessed PDF",
+   "fieldtype": "Attach"
+  },
+  {
+   "fieldname": "layout_column_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "printed_on",
+   "label": "Printed On",
+   "fieldtype": "Datetime"
+  },
+  {
+   "fieldname": "layout_section_8",
+   "label": "Verification",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "verification_warnings",
+   "label": "Verification Warnings",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pdf_import_section",
+   "label": "PDF Import",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "last_pdf_import_on",
+   "label": "Last PDF Import On",
+   "fieldtype": "Datetime",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "import_pdf_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_pdf_import_by",
+   "label": "Last PDF Import By",
+   "fieldtype": "Link",
+   "options": "User",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "import_notes",
+   "label": "PDF Import Notes",
+   "fieldtype": "Small Text",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "declaration_pdf_hash",
+   "label": "Declaration PDF SHA-256",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "hidden": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "assessment_pdf_hash",
+   "label": "Assessment PDF SHA-256",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "hidden": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "parties",
+   "label": "Parties",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_9",
+   "label": "Exporter / Consigner",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "supplier",
+   "label": "Supplier",
+   "fieldtype": "Link",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "supplier_name",
+   "label": "Supplier Name",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "exporter_tin",
+   "label": "Exporter TIN",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "layout_column_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "exporter_address",
+   "label": "Exporter Address",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "layout_section_11",
+   "label": "Importer / Consignee",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "importer_name",
+   "label": "Importer Name",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "importer_tin",
+   "label": "Importer TIN",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "layout_column_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "importer_address",
+   "label": "Importer Address",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "layout_section_13",
+   "label": "Clearing Agent",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "clearing_agent",
+   "label": "Clearing Agent",
+   "fieldtype": "Link",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "clearing_agent_name",
+   "label": "Clearing Agent Name",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "clearing_agent_tin",
+   "label": "Clearing Agent TIN",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "layout_column_14",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "clearing_agent_address",
+   "label": "Clearing Agent Address",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "shipment",
+   "label": "Shipment",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_15",
+   "label": "Countries",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "country_of_last_consignment",
+   "label": "Country of Last Consignment",
+   "fieldtype": "Link",
+   "options": "Country"
+  },
+  {
+   "fieldname": "trading_country",
+   "label": "Trading Country",
+   "fieldtype": "Link",
+   "options": "Country"
+  },
+  {
+   "fieldname": "layout_column_16",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "country_of_export",
+   "label": "Country of Export",
+   "fieldtype": "Link",
+   "options": "Country"
+  },
+  {
+   "fieldname": "country_of_destination",
+   "label": "Country of Destination",
+   "fieldtype": "Link",
+   "options": "Country"
+  },
+  {
+   "fieldname": "layout_section_17",
+   "label": "Delivery Terms",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "delivery_term",
+   "label": "Delivery Term",
+   "fieldtype": "Link",
+   "options": "Incoterm"
+  },
+  {
+   "fieldname": "delivery_place",
+   "label": "Delivery Place",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "layout_column_18",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "nature_of_transaction",
+   "label": "Nature of Transaction",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "layout_section_19",
+   "label": "Packages and Weight",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "number_of_packages",
+   "label": "Number of Packages",
+   "fieldtype": "Int"
+  },
+  {
+   "fieldname": "package_type",
+   "label": "Package Type",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "layout_column_20",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "gross_weight",
+   "label": "Gross Weight",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "net_weight",
+   "label": "Net Weight",
+   "fieldtype": "Float"
+  },
+  {
+   "fieldname": "weight_uom",
+   "label": "Weight UOM",
+   "fieldtype": "Link",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "layout_section_21",
+   "label": "Transport and Clearance",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "bill_of_lading",
+   "label": "Bill of Lading",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "entry_exit_office",
+   "label": "Entry Exit Office",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "layout_column_22",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "location_of_goods",
+   "label": "Location of Goods",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "invoice_and_valuation",
+   "label": "Invoice and Valuation",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_23",
+   "label": "Commercial Invoice",
+   "fieldtype": "Section Break",
+   "collapsible": 0
+  },
+  {
+   "fieldname": "invoice_number",
+   "label": "Invoice Number",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "invoice_date",
+   "label": "Invoice Date",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "total_invoice_value",
+   "label": "Total Invoice Value",
+   "fieldtype": "Currency",
+   "options": "invoice_currency"
+  },
+  {
+   "fieldname": "layout_column_24",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "invoice_currency",
+   "label": "Invoice Currency",
+   "fieldtype": "Link",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "assessment_currency",
+   "label": "Assessment Currency",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "reqd": 1,
+   "default": "TZS"
+  },
+  {
+   "fieldname": "customs_exchange_rate",
+   "label": "Customs Exchange Rate",
+   "fieldtype": "Float",
+   "precision": "6"
+  },
+  {
+   "fieldname": "layout_section_25",
+   "label": "Freight and Insurance",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "freight_currency",
+   "label": "Freight Currency",
+   "fieldtype": "Link",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "freight_charges",
+   "label": "Freight Charges",
+   "fieldtype": "Currency",
+   "options": "freight_currency"
+  },
+  {
+   "fieldname": "layout_column_26",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "insurance_currency",
+   "label": "Insurance Currency",
+   "fieldtype": "Link",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "insurance",
+   "label": "Insurance",
+   "fieldtype": "Currency",
+   "options": "insurance_currency"
+  },
+  {
+   "fieldname": "layout_section_27",
+   "label": "Other Charges and Deductions",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "other_charges_currency",
+   "label": "Other Charges Currency",
+   "fieldtype": "Link",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "other_charges",
+   "label": "Other Charges",
+   "fieldtype": "Currency",
+   "options": "other_charges_currency"
+  },
+  {
+   "fieldname": "layout_column_28",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "deductions_currency",
+   "label": "Deductions Currency",
+   "fieldtype": "Link",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "deductions",
+   "label": "Deductions",
+   "fieldtype": "Currency",
+   "options": "deductions_currency"
+  },
+  {
+   "fieldname": "layout_section_29",
+   "label": "Declared and Assessed Valuations",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "valuations",
+   "label": "Valuations",
+   "fieldtype": "Table",
+   "options": "Customs Assessment Valuation"
+  },
+  {
+   "fieldname": "items",
+   "label": "Items",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_30",
+   "label": "Customs Item Classification",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "customs_items",
+   "label": "Customs Items",
+   "fieldtype": "Table",
+   "options": "Customs Assessment Item"
+  },
+  {
+   "fieldname": "layout_section_31",
+   "label": "Item Components and Specifications",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "item_components",
+   "label": "Item Components",
+   "fieldtype": "Table",
+   "options": "Customs Assessment Component"
+  },
+  {
+   "fieldname": "layout_section_32",
+   "label": "Customs Value Totals",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "total_declared_customs_value",
+   "label": "Total Declared Customs Value",
+   "fieldtype": "Currency",
+   "options": "assessment_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_assessed_customs_value",
+   "label": "Total Assessed Customs Value",
+   "fieldtype": "Currency",
+   "options": "assessment_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "layout_column_33",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "customs_valuation_difference",
+   "label": "Customs Valuation Difference",
+   "fieldtype": "Currency",
+   "options": "assessment_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "duties_and_taxes",
+   "label": "Duties and Taxes",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_34",
+   "label": "Item-wise Duties and Taxes",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "item_taxes",
+   "label": "Item Taxes",
+   "fieldtype": "Table",
+   "options": "Customs Assessment Tax"
+  },
+  {
+   "fieldname": "layout_section_35",
+   "label": "Tax Breakdown",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "total_import_duty",
+   "label": "Total Import Duty",
+   "fieldtype": "Currency",
+   "options": "assessment_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_cpf",
+   "label": "Total CPF",
+   "fieldtype": "Currency",
+   "options": "assessment_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_rdl",
+   "label": "Total RDL",
+   "fieldtype": "Currency",
+   "options": "assessment_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "layout_column_36",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_import_vat",
+   "label": "Total Import VAT",
+   "fieldtype": "Currency",
+   "options": "assessment_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_other_taxes",
+   "label": "Total Other Taxes",
+   "fieldtype": "Currency",
+   "options": "assessment_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_relief",
+   "label": "Total Relief",
+   "fieldtype": "Currency",
+   "options": "assessment_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "layout_section_37",
+   "label": "Accounting Classification",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "total_declared_taxes",
+   "label": "Total Declared Taxes",
+   "fieldtype": "Currency",
+   "options": "assessment_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_assessed_taxes",
+   "label": "Total Assessed Taxes",
+   "fieldtype": "Currency",
+   "options": "assessment_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "layout_column_38",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_recoverable_taxes",
+   "label": "Total Recoverable Taxes",
+   "fieldtype": "Currency",
+   "options": "assessment_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_capitalizable_taxes",
+   "label": "Total Capitalizable Taxes",
+   "fieldtype": "Currency",
+   "options": "assessment_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reconciliation",
+   "label": "Reconciliation",
+   "fieldtype": "Tab Break"
+  },
+  {
+   "fieldname": "layout_section_39",
+   "label": "Import Transaction Links",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "purchase_invoice",
+   "label": "Purchase Invoice",
+   "fieldtype": "Link",
+   "options": "Purchase Invoice"
+  },
+  {
+   "fieldname": "layout_column_40",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "foreign_import_transaction",
+   "label": "Foreign Import Transaction",
+   "fieldtype": "Link",
+   "options": "Foreign Import Transaction"
+  },
+  {
+   "fieldname": "purchase_order",
+   "label": "Purchase Order",
+   "fieldtype": "Link",
+   "options": "Purchase Order"
+  },
+  {
+   "fieldname": "import_file",
+   "label": "Import File",
+   "fieldtype": "Link",
+   "options": "Import File"
+  },
+  {
+   "fieldname": "landed_cost_voucher",
+   "label": "Landed Cost Voucher",
+   "fieldtype": "Link",
+   "options": "Landed Cost Voucher",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "layout_section_41",
+   "label": "Related Transactions",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "related_transactions",
+   "label": "Related Transactions",
+   "fieldtype": "Table",
+   "options": "Customs Assessment Reference"
+  },
+  {
+   "fieldname": "layout_section_42",
+   "label": "Reconciliation Review",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "reconciliation_status",
+   "label": "Reconciliation Status",
+   "fieldtype": "Select",
+   "options": "Pending\nIn Progress\nCompleted",
+   "default": "Pending"
+  },
+  {
+   "fieldname": "layout_column_43",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reconciliation_remarks",
+   "label": "Reconciliation Remarks",
+   "fieldtype": "Small Text"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "export": 1,
+   "import": 1,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "export": 1,
+   "import": 1,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "import": 1,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Purchase User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "actions": [],
+ "links": [],
+ "states": [],
+ "field_order": [
+  "overview",
+  "tax_summary",
+  "assessment_details",
+  "company",
+  "tansad_number",
+  "tansad_date",
+  "layout_column_1",
+  "declaration_type",
+  "clearance_plan",
+  "number_of_items",
+  "amended_from",
+  "layout_section_2",
+  "clearing_office_code",
+  "clearing_office_name",
+  "layout_column_3",
+  "security_account_number",
+  "layout_section_4",
+  "receipt_number",
+  "receipt_date",
+  "layout_column_5",
+  "reference_number",
+  "reference_date",
+  "layout_section_6",
+  "assessment_stage",
+  "declaration_document",
+  "assessment_document",
+  "layout_column_7",
+  "printed_on",
+  "layout_section_8",
+  "verification_warnings",
+  "pdf_import_section",
+  "last_pdf_import_on",
+  "import_pdf_column",
+  "last_pdf_import_by",
+  "import_notes",
+  "declaration_pdf_hash",
+  "assessment_pdf_hash",
+  "parties",
+  "layout_section_9",
+  "supplier",
+  "supplier_name",
+  "exporter_tin",
+  "layout_column_10",
+  "exporter_address",
+  "layout_section_11",
+  "importer_name",
+  "importer_tin",
+  "layout_column_12",
+  "importer_address",
+  "layout_section_13",
+  "clearing_agent",
+  "clearing_agent_name",
+  "clearing_agent_tin",
+  "layout_column_14",
+  "clearing_agent_address",
+  "shipment",
+  "layout_section_15",
+  "country_of_last_consignment",
+  "trading_country",
+  "layout_column_16",
+  "country_of_export",
+  "country_of_destination",
+  "layout_section_17",
+  "delivery_term",
+  "delivery_place",
+  "layout_column_18",
+  "nature_of_transaction",
+  "layout_section_19",
+  "number_of_packages",
+  "package_type",
+  "layout_column_20",
+  "gross_weight",
+  "net_weight",
+  "weight_uom",
+  "layout_section_21",
+  "bill_of_lading",
+  "entry_exit_office",
+  "layout_column_22",
+  "location_of_goods",
+  "invoice_and_valuation",
+  "layout_section_23",
+  "invoice_number",
+  "invoice_date",
+  "total_invoice_value",
+  "layout_column_24",
+  "invoice_currency",
+  "assessment_currency",
+  "customs_exchange_rate",
+  "layout_section_25",
+  "freight_currency",
+  "freight_charges",
+  "layout_column_26",
+  "insurance_currency",
+  "insurance",
+  "layout_section_27",
+  "other_charges_currency",
+  "other_charges",
+  "layout_column_28",
+  "deductions_currency",
+  "deductions",
+  "layout_section_29",
+  "valuations",
+  "items",
+  "layout_section_30",
+  "customs_items",
+  "layout_section_31",
+  "item_components",
+  "layout_section_32",
+  "total_declared_customs_value",
+  "total_assessed_customs_value",
+  "layout_column_33",
+  "customs_valuation_difference",
+  "duties_and_taxes",
+  "layout_section_34",
+  "item_taxes",
+  "layout_section_35",
+  "total_import_duty",
+  "total_cpf",
+  "total_rdl",
+  "layout_column_36",
+  "total_import_vat",
+  "total_other_taxes",
+  "total_relief",
+  "layout_section_37",
+  "total_declared_taxes",
+  "total_assessed_taxes",
+  "layout_column_38",
+  "total_recoverable_taxes",
+  "total_capitalizable_taxes",
+  "reconciliation",
+  "layout_section_39",
+  "purchase_invoice",
+  "layout_column_40",
+  "foreign_import_transaction",
+  "purchase_order",
+  "import_file",
+  "landed_cost_voucher",
+  "layout_section_41",
+  "related_transactions",
+  "layout_section_42",
+  "reconciliation_status",
+  "layout_column_43",
+  "reconciliation_remarks"
+ ],
+ "enable_upload_first_workflow": 0
+}
