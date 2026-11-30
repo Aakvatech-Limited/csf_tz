@@ -509,6 +509,53 @@ class TestPergamonVFDSettings(FrappeTestCase):
 		with patch.object(pergamon.frappe.conf, "get", side_effect=lambda key: values.get(key)):
 			self.assertRaises(frappe.ValidationError, pergamon.get_tls_verify, provider)
 
+	def test_production_tls_override_requires_explicit_matching_https_endpoint(self):
+		provider = frappe._dict({
+			"sandbox": 0,
+			"base_url": "https://production.example:9050/api/v1",
+		})
+		values = {"pergamon_production_url": provider.base_url}
+		with patch.object(pergamon.frappe.conf, "get", side_effect=lambda key: values.get(key)):
+			self.assertIs(pergamon.get_tls_verify(provider), True)
+			values["pergamon_production_skip_tls_verification"] = 1
+			with patch.object(pergamon.frappe, "logger") as logger:
+				self.assertIs(pergamon.get_tls_verify(provider), False)
+				logger.return_value.warning.assert_called_once()
+			values["pergamon_production_skip_tls_verification"] = 0
+			self.assertIs(pergamon.get_tls_verify(provider), True)
+
+	def test_production_tls_override_rejects_unsafe_or_mismatched_endpoint(self):
+		provider = frappe._dict({"sandbox": 0, "base_url": "https://production.example:9050/api/v1"})
+		values = {"pergamon_production_skip_tls_verification": 1}
+		with patch.object(pergamon.frappe.conf, "get", side_effect=lambda key: values.get(key)):
+			for url in (
+				"",
+				"http://production.example:9050/api/v1",
+				"https://production.example:9051/api/v1",
+				"https://production.example:9050/other",
+				"https://other.example:9050/api/v1",
+				"https://production.example:9050/api/v1?x=1",
+				"https://production.example:9050/api/v1#x",
+			):
+				with self.subTest(url=url):
+					values["pergamon_production_url"] = url
+					self.assertRaises(frappe.ValidationError, pergamon.get_tls_verify, provider)
+			values["pergamon_production_url"] = provider.base_url
+			values["pergamon_sandbox_url"] = provider.base_url
+			self.assertRaises(frappe.ValidationError, pergamon.get_tls_verify, provider)
+			provider.base_url = "https://5.161.57.127:9040/api/v1"
+			values["pergamon_production_url"] = provider.base_url
+			self.assertRaises(frappe.ValidationError, pergamon.get_tls_verify, provider)
+
+	def test_production_tls_override_does_not_disable_sandbox_verification(self):
+		provider = frappe._dict({"sandbox": 1, "base_url": "https://5.161.57.127:9040/api/v1"})
+		values = {
+			"pergamon_production_skip_tls_verification": 1,
+			"pergamon_production_url": "https://production.example/api/v1",
+		}
+		with patch.object(pergamon.frappe.conf, "get", side_effect=lambda key: values.get(key)):
+			self.assertIs(pergamon.get_tls_verify(provider), True)
+
 	def test_amount_mismatch_is_rejected(self):
 		doc = self.make_invoice()
 		doc.base_grand_total = 100

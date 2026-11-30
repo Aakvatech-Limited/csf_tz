@@ -54,7 +54,7 @@ def log_pergamon_diagnostic(operation, exc=None, status_code=None, started=None)
 
 
 def get_tls_verify(provider=None):
-	"""Verify TLS except for explicitly enabled, confirmed Pergamon test endpoint."""
+	"""Verify TLS unless an explicit, endpoint-scoped Pergamon override is enabled."""
 	if provider and provider.sandbox:
 		sandbox_url = str(
 			frappe.conf.get("pergamon_sandbox_url") or "https://5.161.57.127:9040/api/v1"
@@ -80,6 +80,31 @@ def get_tls_verify(provider=None):
 		if active.hostname == "5.161.57.127":
 			frappe.throw(_("The configured Pergamon address is a test server; enable Sandbox"))
 
+		if cint(frappe.conf.get("pergamon_production_skip_tls_verification") or 0) == 1:
+			production = urlsplit(str(frappe.conf.get("pergamon_production_url") or ""))
+			sandbox = urlsplit(
+				str(frappe.conf.get("pergamon_sandbox_url") or "https://5.161.57.127:9040/api/v1")
+			)
+			if (
+				production.scheme != "https"
+				or not production.hostname
+				or active.scheme != "https"
+				or active.netloc != production.netloc
+				or active.path.rstrip("/") != production.path.rstrip("/")
+				or production.hostname == sandbox.hostname
+				or production.username is not None
+				or active.username is not None
+				or production.query
+				or production.fragment
+				or active.query
+				or active.fragment
+			):
+				frappe.throw(_("Pergamon production TLS override requires the configured HTTPS production endpoint"))
+			frappe.logger("pergamon_vfd", allow_site=True).warning(
+				"Pergamon production TLS certificate verification explicitly disabled"
+			)
+			return False
+
 	ca_bundle = frappe.conf.get("pergamon_ca_bundle")
 	if not ca_bundle:
 		return True
@@ -94,8 +119,7 @@ def raise_tls_error():
 		_(
 			"Pergamon HTTPS certificate verification failed. Configure a trusted "
 			"certificate for the Pergamon server or set pergamon_ca_bundle to a "
-			"trusted PEM CA file in the site's configuration. SSL verification "
-			"must remain enabled."
+			"trusted PEM CA file in the site's configuration. Certificate verification is recommended."
 		)
 	)
 
@@ -282,7 +306,10 @@ def post_fiscal_receipt(doc=None, method="POST", payload=None, invoice_id=None, 
 		get_tls_verify(provider)
 	if not provider.base_url.lower().startswith("https://"):
 		frappe.throw(_("Pergamon endpoint must use HTTPS"))
-	url = provider.base_url.rstrip("/") + provider.get_endpoint("post_receipt")
+	endpoint = provider.get_endpoint("post_receipt")
+	if endpoint != "/invoices":
+		frappe.throw(_("Unexpected Pergamon posting endpoint configuration"))
+	url = provider.base_url.rstrip("/") + endpoint
 	# Always rebuild the payload on the server; the preview is not trusted input.
 	fiscal_datetime = now_datetime()
 	request_data = get_payload(doc, fiscal_datetime=fiscal_datetime)
