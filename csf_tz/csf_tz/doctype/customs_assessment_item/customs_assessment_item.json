@@ -1,0 +1,193 @@
+{
+ "doctype": "DocType",
+ "name": "Customs Assessment Item",
+ "module": "CSF TZ",
+ "allow_rename": 1,
+ "istable": 1,
+ "editable_grid": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "engine": "InnoDB",
+ "grid_page_length": 50,
+ "custom": 0,
+ "fields": [
+  {
+   "fieldname": "layout_section_1",
+   "label": "Item Identification",
+   "fieldtype": "Section Break",
+   "collapsible": 0
+  },
+  {
+   "fieldname": "customs_item_number",
+   "label": "Customs Item Number",
+   "fieldtype": "Int",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "goods_description",
+   "label": "Goods Description",
+   "fieldtype": "Small Text",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "layout_column_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tariff_description",
+   "label": "Tariff Description",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "source_page",
+   "label": "Source Page",
+   "fieldtype": "Int"
+  },
+  {
+   "fieldname": "layout_section_3",
+   "label": "Tariff Classification",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "declared_hs_code",
+   "label": "Declared HS Code",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "layout_column_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "assessed_hs_code",
+   "label": "Assessed HS Code",
+   "fieldtype": "Data",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "customs_tariff_number",
+   "label": "Customs Tariff Number",
+   "fieldtype": "Link",
+   "options": "Customs Tariff Number"
+  },
+  {
+   "fieldname": "layout_section_5",
+   "label": "Declared and Assessed Values",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "declared_customs_value",
+   "label": "Declared Customs Value",
+   "fieldtype": "Currency",
+   "options": "assessment_currency"
+  },
+  {
+   "fieldname": "declared_fob_value",
+   "label": "Declared FOB Value",
+   "fieldtype": "Currency",
+   "options": "assessment_currency"
+  },
+  {
+   "fieldname": "layout_column_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "assessed_customs_value",
+   "label": "Assessed Customs Value",
+   "fieldtype": "Currency",
+   "options": "assessment_currency"
+  },
+  {
+   "fieldname": "assessed_fob_value",
+   "label": "Assessed FOB Value",
+   "fieldtype": "Currency",
+   "options": "assessment_currency"
+  },
+  {
+   "fieldname": "customs_value_difference",
+   "label": "Customs Value Difference",
+   "fieldtype": "Currency",
+   "options": "assessment_currency"
+  },
+  {
+   "fieldname": "layout_section_7",
+   "label": "Calculated Tax Breakdown",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "total_import_duty",
+   "label": "Total Import Duty",
+   "fieldtype": "Currency",
+   "options": "assessment_currency"
+  },
+  {
+   "fieldname": "total_cpf",
+   "label": "Total CPF",
+   "fieldtype": "Currency",
+   "options": "assessment_currency"
+  },
+  {
+   "fieldname": "total_rdl",
+   "label": "Total RDL",
+   "fieldtype": "Currency",
+   "options": "assessment_currency"
+  },
+  {
+   "fieldname": "layout_column_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_vat",
+   "label": "Total VAT",
+   "fieldtype": "Currency",
+   "options": "assessment_currency"
+  },
+  {
+   "fieldname": "total_other_taxes",
+   "label": "Total Other Taxes",
+   "fieldtype": "Currency",
+   "options": "assessment_currency"
+  },
+  {
+   "fieldname": "total_taxes",
+   "label": "Total Taxes",
+   "fieldtype": "Currency",
+   "options": "assessment_currency"
+  }
+ ],
+ "permissions": [],
+ "actions": [],
+ "links": [],
+ "states": [],
+ "field_order": [
+  "layout_section_1",
+  "customs_item_number",
+  "goods_description",
+  "layout_column_2",
+  "tariff_description",
+  "source_page",
+  "layout_section_3",
+  "declared_hs_code",
+  "layout_column_4",
+  "assessed_hs_code",
+  "customs_tariff_number",
+  "layout_section_5",
+  "declared_customs_value",
+  "declared_fob_value",
+  "layout_column_6",
+  "assessed_customs_value",
+  "assessed_fob_value",
+  "customs_value_difference",
+  "layout_section_7",
+  "total_import_duty",
+  "total_cpf",
+  "total_rdl",
+  "layout_column_8",
+  "total_vat",
+  "total_other_taxes",
+  "total_taxes"
+ ]
+}
