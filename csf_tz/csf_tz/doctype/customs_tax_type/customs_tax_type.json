@@ -1,0 +1,119 @@
+{
+ "doctype": "DocType",
+ "name": "Customs Tax Type",
+ "module": "CSF TZ",
+ "autoname": "field:tax_code",
+ "naming_rule": "By fieldname",
+ "allow_rename": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "engine": "InnoDB",
+ "grid_page_length": 50,
+ "custom": 0,
+ "fields": [
+  {
+   "fieldname": "layout_section_1",
+   "label": "Tax Identification",
+   "fieldtype": "Section Break",
+   "collapsible": 0
+  },
+  {
+   "fieldname": "tax_code",
+   "label": "Tax Code",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "tax_name",
+   "label": "Tax Name",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "layout_column_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "disabled",
+   "label": "Disabled",
+   "fieldtype": "Check",
+   "default": "0"
+  },
+  {
+   "fieldname": "layout_section_3",
+   "label": "Accounting Configuration",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "default_accounting_treatment",
+   "label": "Default Accounting Treatment",
+   "fieldtype": "Select",
+   "options": "\nCapitalizable\nRecoverable\nExpense\nReview"
+  },
+  {
+   "fieldname": "layout_column_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "description",
+   "label": "Description",
+   "fieldtype": "Small Text"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "actions": [],
+ "links": [],
+ "states": [],
+ "field_order": [
+  "layout_section_1",
+  "tax_code",
+  "tax_name",
+  "layout_column_2",
+  "disabled",
+  "layout_section_3",
+  "default_accounting_treatment",
+  "layout_column_4",
+  "description"
+ ]
+}

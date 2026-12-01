@@ -1,0 +1,227 @@
+{
+ "doctype": "DocType",
+ "name": "Customs Assessment Tax",
+ "module": "CSF TZ",
+ "allow_rename": 1,
+ "istable": 1,
+ "editable_grid": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "engine": "InnoDB",
+ "grid_page_length": 50,
+ "custom": 0,
+ "fields": [
+  {
+   "fieldname": "layout_section_1",
+   "label": "Tax Identification",
+   "fieldtype": "Section Break",
+   "collapsible": 0
+  },
+  {
+   "fieldname": "customs_item_number",
+   "label": "Customs Item Number",
+   "fieldtype": "Int",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "tax_type",
+   "label": "Tax Type",
+   "fieldtype": "Link",
+   "options": "Customs Tax Type",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "layout_column_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "source_page",
+   "label": "Source Page",
+   "fieldtype": "Int"
+  },
+  {
+   "fieldname": "assd_pay",
+   "label": "ASSD Pay",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "layout_section_3",
+   "label": "Assessment Calculation",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "tax_base",
+   "label": "Tax Base",
+   "fieldtype": "Currency",
+   "options": "assessment_currency"
+  },
+  {
+   "fieldname": "tax_rate",
+   "label": "Tax Rate",
+   "fieldtype": "Percent"
+  },
+  {
+   "fieldname": "layout_column_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "assessed_amount",
+   "label": "Assessed Amount",
+   "fieldtype": "Currency",
+   "options": "assessment_currency",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "layout_section_5",
+   "label": "Tax Relief",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "relief_amount",
+   "label": "Relief Amount",
+   "fieldtype": "Currency",
+   "options": "assessment_currency"
+  },
+  {
+   "fieldname": "layout_column_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "relief_code",
+   "label": "Relief Code",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "declaration_tax_section",
+   "label": "Declared Tax Values",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "declared_tax_captured",
+   "label": "Declared Tax Captured",
+   "fieldtype": "Check",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "declared_tax_base",
+   "label": "Declared Tax Base",
+   "fieldtype": "Currency",
+   "options": "assessment_currency"
+  },
+  {
+   "fieldname": "declared_tax_rate",
+   "label": "Declared Tax Rate",
+   "fieldtype": "Percent"
+  },
+  {
+   "fieldname": "declared_tax_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "declared_tax_amount",
+   "label": "Declared Tax Amount",
+   "fieldtype": "Currency",
+   "options": "assessment_currency"
+  },
+  {
+   "fieldname": "declared_relief_amount",
+   "label": "Declared Relief Amount",
+   "fieldtype": "Currency",
+   "options": "assessment_currency"
+  },
+  {
+   "fieldname": "declared_relief_code",
+   "label": "Declared Relief Code",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "declared_assd_pay",
+   "label": "Declared ASSD PAY",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "assessed_tax_captured",
+   "label": "Assessed Tax Captured",
+   "fieldtype": "Check",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "layout_section_7",
+   "label": "Accounting Allocation",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "accounting_treatment",
+   "label": "Accounting Treatment",
+   "fieldtype": "Select",
+   "options": "\nCapitalizable\nRecoverable\nPartially Recoverable\nExpense\nReview"
+  },
+  {
+   "fieldname": "account_head",
+   "label": "Account Head",
+   "fieldtype": "Link",
+   "options": "Account"
+  },
+  {
+   "fieldname": "layout_column_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "recoverable_amount",
+   "label": "Recoverable Amount",
+   "fieldtype": "Currency",
+   "options": "assessment_currency"
+  },
+  {
+   "fieldname": "capitalizable_amount",
+   "label": "Capitalizable Amount",
+   "fieldtype": "Currency",
+   "options": "assessment_currency"
+  }
+ ],
+ "permissions": [],
+ "actions": [],
+ "links": [],
+ "states": [],
+ "field_order": [
+  "layout_section_1",
+  "customs_item_number",
+  "tax_type",
+  "layout_column_2",
+  "source_page",
+  "assd_pay",
+  "layout_section_3",
+  "tax_base",
+  "tax_rate",
+  "layout_column_4",
+  "assessed_amount",
+  "layout_section_5",
+  "relief_amount",
+  "layout_column_6",
+  "relief_code",
+  "declaration_tax_section",
+  "declared_tax_captured",
+  "declared_tax_base",
+  "declared_tax_rate",
+  "declared_tax_column",
+  "declared_tax_amount",
+  "declared_relief_amount",
+  "declared_relief_code",
+  "declared_assd_pay",
+  "assessed_tax_captured",
+  "layout_section_7",
+  "accounting_treatment",
+  "account_head",
+  "layout_column_8",
+  "recoverable_amount",
+  "capitalizable_amount"
+ ]
+}
