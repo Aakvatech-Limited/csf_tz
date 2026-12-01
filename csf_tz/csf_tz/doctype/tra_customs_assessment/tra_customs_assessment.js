@@ -85,7 +85,7 @@ async function tra_master_dialog(frm){
   }
   return "";
  }
- const fields=[{fieldtype:"HTML",fieldname:"intro",options:"<p>Review automatically matched masters. Unmatched fields allow selection or creation using the standard Link control. Saving aliases is optional and does not change existing names.</p>"},{fieldtype:"Check",fieldname:"remember",label:"Remember confirmed TRA supplier and product names for future imports",default:1}];
+ const fields=[{fieldtype:"HTML",fieldname:"intro",options:"<p>Review automatically matched masters. Unmatched fields allow selection or creation using the standard Link control. Saving aliases is optional and does not change existing names.</p>"},{fieldtype:"Check",fieldname:"remember",label:"Remember confirmed TRA supplier and product names for future imports",default:1},{fieldtype:"Check",fieldname:"remember_tax_defaults",label:"Remember company tax account defaults (manager permission required)",default:0}];
  let supplier=frm.doc.supplier;
  for(let i=0;i<specs.length;i++){
   const s=specs[i];s.id="map_"+i;
@@ -136,7 +136,7 @@ async function tra_master_dialog(frm){
  const dialog=new frappe.ui.Dialog({title:__("Link TRA Assessment Masters"),size:"extra-large",fields,primary_action_label:__("Save Links"),primary_action:async values=>{
   dialog.disable_primary_action();
   try{
-   const payload={name:frm.doc.name,modified:frm.doc.modified,remember:values.remember,links:specs.map(s=>({table:s.obj===frm.doc?"":s.obj.parentfield,row:s.obj===frm.doc?"":s.obj.name,field:s.key,value:values[s.id]||""})).filter(r=>r.value)};
+   const payload={name:frm.doc.name,modified:frm.doc.modified,remember:values.remember,remember_tax_defaults:values.remember_tax_defaults,links:specs.map(s=>({table:s.obj===frm.doc?"":s.obj.parentfield,row:s.obj===frm.doc?"":s.obj.name,field:s.key,value:values[s.id]||""})).filter(r=>r.value)};
    payload.create_items=[];
    const tariffs=new Map();
    for(const row of values.item_mappings||[]){
