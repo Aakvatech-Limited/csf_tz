@@ -1,3 +1,5 @@
+from hashlib import sha256
+
 import frappe
 from frappe.model.document import Document
 
@@ -13,4 +15,4 @@ class CustomsTaxAccountDefault(Document):
 
 	def autoname(self):
 		# Stable unique name enforces one record per company and tax type.
-		self.name = frappe.generate_hash(f"{self.company}|{self.tax_type}", length=32)
+		self.name = sha256(f"{self.company}\0{self.tax_type}".encode()).hexdigest()[:32]
