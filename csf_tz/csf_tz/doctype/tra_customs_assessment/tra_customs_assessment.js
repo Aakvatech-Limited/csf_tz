@@ -32,3 +32,4 @@ function customs_summary(frm) {
 frappe.ui.form.on('TRA Customs Assessment',{refresh:customs_summary,assessment_currency:customs_summary,validate:customs_summary});
 frappe.ui.form.on('Customs Assessment Tax',{item_taxes_add:customs_summary,item_taxes_remove:customs_summary,tax_type:customs_summary,assessed_amount:customs_summary,declared_tax_amount:customs_summary,relief_amount:customs_summary,declared_relief_amount:customs_summary,accounting_treatment:customs_summary,recoverable_amount:customs_summary,capitalizable_amount:customs_summary});
 frappe.ui.form.on('Customs Assessment Valuation',{valuations_add:customs_summary,valuations_remove:customs_summary,valuation_state:customs_summary,total_customs_value:customs_summary});
+
