@@ -1,5 +1,6 @@
 import frappe
 
+from csf_tz.customs_landed_cost_allocation import allocate_by_item
 from csf_tz.customs_tax_defaults import remember_defaults
 
 
@@ -208,8 +209,9 @@ def tra_create_landed_cost_voucher(assessment=None, receipts=None):
 		voucher.posting_date = frappe.utils.today()
 		voucher.import_file = assessment.import_file
 		voucher.custom_tra_customs_assessment = assessment.name
-		voucher.distribute_charges_based_on = "Amount"
+		voucher.distribute_charges_based_on = "Distribute Manually"
 		received_items = []
+		receipt_rows = {}
 		for receipt_name in receipt_names:
 			receipt = frappe.get_doc("Purchase Receipt", receipt_name)
 			receipt.check_permission("read")
@@ -217,6 +219,7 @@ def tra_create_landed_cost_voucher(assessment=None, receipts=None):
 				frappe.throw("Invalid Purchase Receipt: " + receipt.name)
 			voucher.append("purchase_receipts", {"receipt_document_type":"Purchase Receipt","receipt_document":receipt.name,"supplier":receipt.supplier,"posting_date":receipt.posting_date,"grand_total":receipt.base_grand_total})
 			for row in receipt.items:
+				receipt_rows[(receipt.name, row.name)] = row
 				if row.purchase_order != po.name:
 					frappe.throw("Receipt includes a row from a different Purchase Order: " + receipt.name)
 				if row.item_code not in mapped_items:
@@ -245,5 +248,26 @@ def tra_create_landed_cost_voucher(assessment=None, receipts=None):
 		for key in charges:
 			voucher.append("taxes", {"expense_account":key[1],"description":"TRA " + key[0] + " / " + assessment.tansad_number,"account_currency":currency,"exchange_rate":1,"amount":charges[key]})
 		voucher.get_items_from_purchase_receipts()
+		if not voucher.items:
+			frappe.throw("No eligible stock or fixed asset receipt items.")
+		allocation_rows = []
+		for row in voucher.items:
+			source = receipt_rows.get((row.receipt_document, row.purchase_receipt_item))
+			if not source or source.item_code != row.item_code:
+				frappe.throw("Landed cost receipt item cannot be matched to the selected receipt.")
+			allocation_rows.append({
+				"item_code": row.item_code, "uom": source.uom,
+				"qty": source.qty, "amount": row.amount,
+			})
+		try:
+			allocations = allocate_by_item(
+				assessment.item_components, assessment.item_taxes,
+				allocation_rows, voucher.items[0].precision("applicable_charges"),
+			)
+		except ValueError as exc:
+			frappe.throw(str(exc))
+		for row, amount in zip(voucher.items, allocations, strict=True):
+			row.applicable_charges = float(amount)
 		voucher.insert()
+		voucher.validate_applicable_charges_for_item()
 		return {"name":voucher.name,"existing":0}
