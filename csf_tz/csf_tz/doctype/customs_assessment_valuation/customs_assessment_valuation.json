@@ -1,0 +1,110 @@
+{
+ "doctype": "DocType",
+ "name": "Customs Assessment Valuation",
+ "module": "CSF TZ",
+ "allow_rename": 1,
+ "istable": 1,
+ "editable_grid": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "engine": "InnoDB",
+ "grid_page_length": 50,
+ "custom": 0,
+ "fields": [
+  {
+   "fieldname": "layout_section_1",
+   "label": "Valuation Identity",
+   "fieldtype": "Section Break",
+   "collapsible": 0
+  },
+  {
+   "fieldname": "valuation_state",
+   "label": "Valuation State",
+   "fieldtype": "Select",
+   "options": "Declared\nAssessed",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "layout_column_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "layout_section_3",
+   "label": "Valuation Components",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "total_fob",
+   "label": "Total FOB",
+   "fieldtype": "Currency",
+   "options": "currency"
+  },
+  {
+   "fieldname": "freight",
+   "label": "Freight",
+   "fieldtype": "Currency",
+   "options": "currency"
+  },
+  {
+   "fieldname": "insurance",
+   "label": "Insurance",
+   "fieldtype": "Currency",
+   "options": "currency"
+  },
+  {
+   "fieldname": "layout_column_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "other_charges",
+   "label": "Other Charges",
+   "fieldtype": "Currency",
+   "options": "currency"
+  },
+  {
+   "fieldname": "deductions",
+   "label": "Deductions",
+   "fieldtype": "Currency",
+   "options": "currency"
+  },
+  {
+   "fieldname": "layout_section_5",
+   "label": "Customs Value",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "total_customs_value",
+   "label": "Total Customs Value",
+   "fieldtype": "Currency",
+   "options": "currency"
+  }
+ ],
+ "permissions": [],
+ "actions": [],
+ "links": [],
+ "states": [],
+ "field_order": [
+  "layout_section_1",
+  "valuation_state",
+  "layout_column_2",
+  "currency",
+  "layout_section_3",
+  "total_fob",
+  "freight",
+  "insurance",
+  "layout_column_4",
+  "other_charges",
+  "deductions",
+  "layout_section_5",
+  "total_customs_value"
+ ]
+}

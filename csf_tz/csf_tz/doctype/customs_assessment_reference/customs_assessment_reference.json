@@ -1,0 +1,99 @@
+{
+ "doctype": "DocType",
+ "name": "Customs Assessment Reference",
+ "module": "CSF TZ",
+ "allow_rename": 1,
+ "istable": 1,
+ "editable_grid": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "engine": "InnoDB",
+ "grid_page_length": 50,
+ "custom": 0,
+ "fields": [
+  {
+   "fieldname": "layout_section_1",
+   "label": "Transaction Identification",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "reference_doctype",
+   "label": "Reference DocType",
+   "fieldtype": "Link",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "reference_document",
+   "label": "Reference Document",
+   "fieldtype": "Dynamic Link",
+   "options": "reference_doctype"
+  },
+  {
+   "fieldname": "layout_column_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "transaction_date",
+   "label": "Transaction Date",
+   "fieldtype": "Date"
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "layout_section_3",
+   "label": "Amount Allocation",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "reference_amount",
+   "label": "Reference Amount",
+   "fieldtype": "Currency",
+   "options": "currency"
+  },
+  {
+   "fieldname": "layout_column_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "allocated_amount",
+   "label": "Allocated Amount",
+   "fieldtype": "Currency",
+   "options": "currency"
+  },
+  {
+   "fieldname": "layout_section_5",
+   "label": "Notes",
+   "fieldtype": "Section Break",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "remarks",
+   "label": "Remarks",
+   "fieldtype": "Small Text"
+  }
+ ],
+ "permissions": [],
+ "actions": [],
+ "links": [],
+ "states": [],
+ "field_order": [
+  "layout_section_1",
+  "reference_doctype",
+  "reference_document",
+  "layout_column_2",
+  "transaction_date",
+  "currency",
+  "layout_section_3",
+  "reference_amount",
+  "layout_column_4",
+  "allocated_amount",
+  "layout_section_5",
+  "remarks"
+ ]
+}
