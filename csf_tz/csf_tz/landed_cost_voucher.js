@@ -1,5 +1,6 @@
 frappe.ui.form.on("Landed Cost Voucher", {
     import_file: function (frm) {
+        if (frm.doc.custom_tra_customs_assessment) return;
         frm.clear_table("taxes");
         if (frm.doc.import_file) {
             frappe.call({
