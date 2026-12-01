@@ -1,86 +1,11 @@
 frappe.provide("frappe.tra_customs");
 (function(ns) {
     const DOCTYPE = "TRA Customs Assessment";
-    const VERSION = "6.5.438";
-    const CDN = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/" + VERSION + "/";
     const MAX_SIZE = 20 * 1024 * 1024;
-    let libraryPromise;
     const fail = m => { throw new Error(m); };
     const rpc = async (method, args) => (await frappe.call({method,args})).message;
     const getList = (doctype, filters, fields, limit=1000) => rpc("frappe.client.get_list",{doctype,filters,fields,limit_page_length:limit});
     const esc = s => frappe.utils.escape_html(String(s || ""));
-    async function getLibraries() {
-        if (!libraryPromise) {
-            libraryPromise = Promise.all(["pdf.min.mjs","pdf.worker.min.mjs"].map(async name => {
-                const response = await fetch(CDN + name, {credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(30000)});
-                if (!response.ok) fail("PDF reader could not load: " + response.status);
-                return response.arrayBuffer();
-            })).catch(e => {libraryPromise=null;throw new Error("PDF reader unavailable. Check browser access to the pinned PDF.js library. "+e.message);});
-        }
-        return libraryPromise;
-    }
-    // The PDF reader runs in an isolated frame without access to the ERPNext
-    // session, parent DOM, storage or network requests. Only library code is
-    // fetched from the CDN; the PDF itself is processed locally.
-    function readerFrame() {
-        window.addEventListener("message",async event=>{
-            if(event.source!==parent || event.data?.kind!=="tra-pdf-read") return;
-            const {id,library,worker,pdf}=event.data;
-            let doc, libUrl, workerUrl;
-            try {
-                libUrl=URL.createObjectURL(new Blob([library],{type:"text/javascript"}));
-                workerUrl=URL.createObjectURL(new Blob([worker],{type:"text/javascript"}));
-                const lib=await import(libUrl);
-                globalThis.pdfjsWorker=await import(workerUrl);
-                lib.GlobalWorkerOptions.workerSrc=workerUrl;
-                doc=await lib.getDocument({data:new Uint8Array(pdf),isEvalSupported:false,useWasm:false,useWorkerFetch:false,disableFontFace:true,useSystemFonts:false,enableXfa:false,stopAtErrors:true}).promise;
-                if(doc.numPages>100)throw new Error("PDF exceeds the 100-page prototype limit.");
-                const pages=[];
-                let count=0;
-                for(let i=1;i<=doc.numPages;i++){
-                    const page=await doc.getPage(i), vp=page.getViewport({scale:1}), text=await page.getTextContent();
-                    if(vp.width<=0 || vp.height<=0 || Math.abs(vp.width/vp.height-595/842)>0.1)throw new Error("Unsupported TRA page orientation or format.");
-                    const [a,b,c,d,e,f]=vp.transform;
-                    const items=text.items.filter(r=>typeof r.str==="string"&&r.str.trim()).map(r=>{const x=r.transform[4],y=r.transform[5];return {x:(a*x+c*y+e)*595/vp.width,y:(b*x+d*y+f)*842/vp.height,s:r.str};});
-                    count+=items.length;
-                    if(count>200000)throw new Error("PDF text exceeds the prototype limit.");
-                    pages.push(items);
-                }
-                parent.postMessage({kind:"tra-pdf-result",id,pages},"*");
-            }catch(e){parent.postMessage({kind:"tra-pdf-result",id,error:String(e.message||e)},"*");}
-            finally{if(doc)await doc.destroy().catch(()=>{});if(libUrl)URL.revokeObjectURL(libUrl);if(workerUrl)URL.revokeObjectURL(workerUrl);}
-        },{once:true});
-        parent.postMessage({kind:"tra-pdf-ready"},"*");
-    }
-    async function readPDF(bytes) {
-        const libs=await getLibraries();
-        return new Promise((resolve,reject)=>{
-            const frame=document.createElement("iframe");
-            frame.setAttribute("sandbox","allow-scripts");
-            frame.setAttribute("title","Isolated PDF text extraction");
-            frame.style.display="none";
-            const id=crypto.randomUUID();
-            let sent=false,finished=false,timer;
-            const finish=(err,pages)=>{
-                if(finished)return;finished=true;clearTimeout(timer);window.removeEventListener("message",listener);frame.remove();
-                if(err)reject(new Error(err));else resolve(pages);
-            };
-            const listener=event=>{
-                if(event.source!==frame.contentWindow||event.origin!=="null")return;
-                if(event.data?.kind==="tra-pdf-ready"&&!sent){
-                    sent=true;
-                    const library=libs[0].slice(0),worker=libs[1].slice(0),pdf=bytes.slice(0);
-                    frame.contentWindow.postMessage({kind:"tra-pdf-read",id,library,worker,pdf},"*",[library,worker,pdf]);
-                }else if(event.data?.kind==="tra-pdf-result"&&event.data.id===id){
-                    finish(event.data.error,event.data.pages);
-                }
-            };
-            window.addEventListener("message",listener);
-            timer=setTimeout(()=>finish("PDF extraction timed out. Check that browser security policy permits the isolated PDF reader."),90000);
-            frame.srcdoc='<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src &apos;none&apos;; script-src &apos;unsafe-inline&apos; blob:; connect-src &apos;none&apos;; worker-src blob:; font-src blob:; img-src blob: data:; style-src &apos;unsafe-inline&apos;"><script>('+readerFrame.toString()+')();</'+'script>';
-            document.body.appendChild(frame);
-        });
-    }
     async function uploadPrivate(file) {
         const data=new FormData();
         data.append("file",file,file.name);
@@ -91,7 +16,7 @@ frappe.provide("frappe.tra_customs");
         if(!response.ok||result.exc||!result.message?.file_url)fail("Private PDF upload failed. "+(result.exception||""));
         const uploaded=result.message;
         if(!uploaded.is_private||!uploaded.file_url.startsWith("/private/files/"))fail("Upload did not return a private File.");
-        return uploaded.file_url;
+        return uploaded;
     }
     const HEADERS=["tansad_date","declaration_type","clearing_office_code","clearing_office_name","number_of_items","clearance_plan","security_account_number","receipt_number","receipt_date","reference_number","reference_date","printed_on","supplier_name","exporter_tin","exporter_address","importer_name","importer_tin","importer_address","clearing_agent_name","clearing_agent_tin","clearing_agent_address","country_of_last_consignment","trading_country","country_of_export","country_of_destination","delivery_term","delivery_place","nature_of_transaction","number_of_packages","package_type","gross_weight","net_weight","weight_uom","entry_exit_office","location_of_goods","bill_of_lading","invoice_number","invoice_date","invoice_currency","customs_exchange_rate","total_invoice_value","freight_currency","freight_charges","insurance_currency","insurance","other_charges_currency","other_charges","deductions_currency","deductions"];
     const REFRESH=new Set(["receipt_number","receipt_date","reference_number","reference_date","printed_on","clearance_plan"]);
@@ -236,12 +161,13 @@ frappe.provide("frappe.tra_customs");
                 if(!/\.pdf$/i.test(file.name)||file.size>MAX_SIZE){frappe.msgprint(__("Select a PDF no larger than 20 MB."));return;}
                 running=true;dialog.disable_primary_action();input.disabled=true;drop.attr("aria-disabled","true");clear.prop("disabled",true);
                 try{
-                    progress(0,__("Reading PDF locally. No assessment has been created yet."));
+                    progress(0,__("Extracting PDF text securely on the server."));
                     const bytes=await file.arrayBuffer();
                     if(new TextDecoder().decode(bytes.slice(0,5))!=="%PDF-")fail("Selected file is not a valid PDF.");
                     const digest=await crypto.subtle.digest("SHA-256",bytes);
                     const hash=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,"0")).join("");
-                    const pages=await readPDF(bytes);
+                    const uploaded=await uploadPrivate(file);
+                    const pages=await rpc("csf_tz.customs_pdf_extraction.extract_pdf",{file_name:uploaded.name});
                     if(typeof ns.parse!=="function")fail("TRA PDF Parser Client Script is not loaded. Hard-refresh the browser.");
                     const data=ns.parse(pages);
                     progress(1,__("Assessment recognized. Checking existing records and masters."));
@@ -256,7 +182,7 @@ frappe.provide("frappe.tra_customs");
                     }
                     if(existing&&!(await confirmRefresh(__("Refresh existing draft {0} with this {1} PDF? Existing ERPNext mappings and the earlier declaration will be retained where applicable.",[esc(existing.name),esc(data.source_stage)]))))return;
                     progress(2,__("Uploading original PDF privately..."));
-                    prepared.doc[prepared.attachmentField]=await uploadPrivate(file);
+                    prepared.doc[prepared.attachmentField]=uploaded.file_url;
                     progress(3,__("Saving populated draft and calculating taxes..."));
                     const saved=await rpc(existing?"frappe.client.save":"frappe.client.insert",{doc:JSON.stringify(prepared.doc)});
                     if(!saved?.name)fail("The server did not return a saved assessment.");
@@ -307,7 +233,7 @@ frappe.provide("frappe.tra_customs");
         drop.on("dragleave",()=>drop.css("background","var(--card-bg)"));
         drop.on("drop",e=>{e.preventDefault();drop.css("background","var(--card-bg)");if(!running)selectFile(e.originalEvent.dataTransfer.files?.[0]);});
         clear.on("click",()=>{if(running)return;selectedFile=null;input.value="";fileCard.hide();result.hide();progress(-1,__("Choose a PDF to begin."));dialog.disable_primary_action();});
-        $("<div>").addClass("text-muted small").css({marginTop:"14px",borderTop:"1px solid var(--border-color)",paddingTop:"10px"}).text(__("The PDF is read in your browser. A draft is created or refreshed only after extraction succeeds. Review master mappings on the saved assessment.")).appendTo(wrapper);
+        $("<div>").addClass("text-muted small").css({marginTop:"14px",borderTop:"1px solid var(--border-color)",paddingTop:"10px"}).text(__("The PDF is uploaded privately and extracted on the server. A draft is created or refreshed only after extraction succeeds. Review master mappings on the saved assessment.")).appendTo(wrapper);
         dialog.show();
         dialog.disable_primary_action();
     }
