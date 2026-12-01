@@ -1,0 +1,27 @@
+[
+  {
+    "dt": "Supplier",
+    "fieldname": "custom_tra_assessment_name",
+    "label": "TRA Assessment Name",
+    "fieldtype": "Small Text",
+    "insert_after": "supplier_name"
+  },
+  {
+    "dt": "Item Supplier",
+    "fieldname": "custom_tra_assessment_name",
+    "label": "TRA Assessment Name",
+    "fieldtype": "Small Text",
+    "insert_after": "supplier_part_no",
+    "in_list_view": 1
+  },
+  {
+    "dt": "Landed Cost Voucher",
+    "fieldname": "custom_tra_customs_assessment",
+    "label": "TRA Customs Assessment",
+    "fieldtype": "Link",
+    "options": "TRA Customs Assessment",
+    "insert_after": "import_file",
+    "read_only": 1,
+    "no_copy": 1
+  }
+]
