@@ -1,0 +1,93 @@
+{
+ "doctype": "DocType",
+ "name": "Customs Tax Account Default",
+ "module": "CSF TZ",
+ "autoname": "hash",
+ "engine": "InnoDB",
+ "track_changes": 1,
+ "field_order": [
+  "identification",
+  "company",
+  "column_break_1",
+  "tax_type",
+  "accounting",
+  "account_head",
+  "column_break_2",
+  "accounting_treatment"
+ ],
+ "fields": [
+  {
+   "fieldname": "identification",
+   "fieldtype": "Section Break",
+   "label": "Company and Tax"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "options": "Company",
+   "label": "Company",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tax_type",
+   "fieldtype": "Link",
+   "options": "Customs Tax Type",
+   "label": "Customs Tax Type",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "accounting",
+   "fieldtype": "Section Break",
+   "label": "Accounting Defaults"
+  },
+  {
+   "fieldname": "account_head",
+   "fieldtype": "Link",
+   "options": "Account",
+   "label": "GL Account",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "accounting_treatment",
+   "fieldtype": "Select",
+   "options": "Capitalizable\nRecoverable\nExpense\nReview",
+   "label": "Accounting Treatment",
+   "reqd": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1
+  },
+  {
+   "role": "Purchase User",
+   "read": 1
+  }
+ ]
+}
