@@ -1,5 +1,7 @@
 import frappe
 
+from csf_tz.customs_tax_defaults import remember_defaults
+
 
 @frappe.whitelist(methods=["POST"])
 def tra_find_supplier_item_alias(supplier=None, product_name=None):
@@ -114,6 +116,8 @@ def tra_save_master_links(payload=None):
 								item.append("supplier_items", {"supplier":doc.supplier,"custom_tra_assessment_name":alias})
 							item.save()
 	doc.save()
+	if frappe.utils.cint(payload.get("remember_tax_defaults")):
+		remember_defaults(doc)
 	return {"name":doc.name}
 
 
