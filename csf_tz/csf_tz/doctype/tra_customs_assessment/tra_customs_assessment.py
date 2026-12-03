@@ -1,10 +1,13 @@
 import frappe
 from frappe.model.document import Document
 
+from csf_tz.customs_tax_defaults import apply_defaults
+
 
 class TRACustomsAssessment(Document):
 	def before_validate(self):
 		doc = self
+		apply_defaults(doc)
 		has_declared = False
 		has_assessed = False
 		for valuation in doc.valuations:
