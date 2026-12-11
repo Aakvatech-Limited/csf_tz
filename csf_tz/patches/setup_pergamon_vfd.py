@@ -4,11 +4,15 @@ import frappe
 
 
 def execute():
-	"""Register the provider; company-specific credentials are entered separately."""
+	"""Register a sandbox provider without creating company settings."""
 	if not frappe.db.exists("DocType", "Pergamon VFD Settings"):
 		return
 	if frappe.db.exists("VFD Provider", {"vfd_provider_settings": "Pergamon VFD Settings"}):
 		return
+	# The canonical name may already be in use by a different site configuration.
+	if frappe.db.exists("VFD Provider", "Pergamon"):
+		return
+
 	frappe.get_doc(
 		{
 			"doctype": "VFD Provider",

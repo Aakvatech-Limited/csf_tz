@@ -46,6 +46,7 @@ def execute():
 				"vfd_provider": name,
 				"vfd_provider_settings": settings,
 				"vfd_provider_controller": f"csf_tz.vfd_providers.doctype.{module}.{module}",
+				"sandbox": 0,
 				"base_url": base_url,
 				"attributes": [{"key": key, "value": value} for key, value in endpoints.items()],
 			}
