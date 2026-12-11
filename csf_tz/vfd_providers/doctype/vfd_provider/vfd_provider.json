@@ -62,9 +62,9 @@
    "fieldtype": "Section Break"
   },
   {
-   "default": "0",
+   "default": "1",
    "depends_on": "eval: doc.vfd_provider_settings",
-   "description": "If ticked, requests go to the provider test environment",
+   "description": "Use the provider test environment when supported. Disable Sandbox only after configuring production.",
    "fieldname": "sandbox",
    "fieldtype": "Check",
    "in_list_view": 1,
@@ -73,7 +73,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-09-08 14:00:00.000000",
+ "modified": "2026-12-11 15:00:00.000000",
  "modified_by": "Administrator",
  "module": "VFD Providers",
  "name": "VFD Provider",

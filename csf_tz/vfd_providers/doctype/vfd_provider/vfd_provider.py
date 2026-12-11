@@ -1,10 +1,12 @@
 # Copyright (c) 2023, Aakvatech Limited and contributors
 # For license information, please see license.txt
 
-import frappe
 from urllib.parse import urlsplit
+
+import frappe
 from frappe import _
 from frappe.model.document import Document
+from frappe.utils import cint
 
 # URLs and endpoints of the providers this app talks to, keyed by settings
 # doctype because the provider record can be renamed by the user.
@@ -53,7 +55,7 @@ class VFDProvider(Document):
 			production_url = str(frappe.conf.get("pergamon_production_url") or "").rstrip("/")
 			test_host = urlsplit(test_url)
 			live_host = urlsplit(production_url)
-			if self.sandbox:
+			if cint(self.sandbox) == 1:
 				if test_host.scheme != "https" or not test_host.hostname:
 					frappe.throw(_("Pergamon sandbox URL must be HTTPS"))
 				if production_url and test_host.hostname == live_host.hostname:

@@ -35,12 +35,18 @@ class TestDefaultVFDProviders(FrappeTestCase):
 		self.assertEqual([row["vfd_provider"] for row in records], ["VFDPlus", "SimplifyVFD"])
 		self.assertEqual([len(row["attributes"]) for row in records], [4, 3])
 		for row in records:
+			self.assertEqual(row["sandbox"], 0)
 			self.assertTrue(row["vfd_provider_controller"].startswith("csf_tz.vfd_providers."))
 			self.assertEqual(
 				set(row),
 				{
-					"doctype", "vfd_provider", "vfd_provider_settings",
-					"vfd_provider_controller", "base_url", "attributes",
+					"doctype",
+					"vfd_provider",
+					"vfd_provider_settings",
+					"vfd_provider_controller",
+					"sandbox",
+					"base_url",
+					"attributes",
 				},
 			)
 
