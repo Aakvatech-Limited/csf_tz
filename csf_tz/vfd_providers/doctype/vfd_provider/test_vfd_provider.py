@@ -150,9 +150,9 @@ class TestPergamonProviderSetup(IntegrationTestCase):
 
 	def test_production_activation_requires_production_url(self):
 		self.run_provider_setup_hook("after_install")
-		provider = self.assert_sandbox_provider()
 		for disabled in (0, "0"):
 			with self.subTest(sandbox=disabled):
+				provider = self.assert_sandbox_provider()
 				provider.sandbox = disabled
 				with self.assertRaisesRegex(frappe.ValidationError, "Configure pergamon_production_url"):
 					provider.save()
