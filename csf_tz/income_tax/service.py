@@ -187,7 +187,10 @@ def source_entries(source_doctype, source_name):
 
 def allow_source_cancellation(doc, method=None):
 	"""An audit extension must not block the accounting voucher's cancellation."""
-	ignored = list(doc.get("ignore_linked_doctypes") or [])
+	existing = getattr(doc, "ignore_linked_doctypes", None) or ()
+	if isinstance(existing, str):
+		existing = (existing,)
+	ignored = tuple(existing)
 	if "TZ Tax Transaction Review" not in ignored:
-		ignored.append("TZ Tax Transaction Review")
+		ignored = ignored + ("TZ Tax Transaction Review",)
 	doc.ignore_linked_doctypes = ignored

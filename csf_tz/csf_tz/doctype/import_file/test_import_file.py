@@ -34,9 +34,7 @@ class TestImportFile(FrappeTestCase):
 
 	def test_restore_patch_keeps_records_and_links(self):
 		name = "TEST-IMPORT-FILE-" + frappe.generate_hash(length=10)
-		frappe.get_doc({"doctype": "Import File", "import_file_number": name}).insert(
-			ignore_permissions=True
-		)
+		frappe.get_doc({"doctype": "Import File", "import_file_number": name}).insert(ignore_permissions=True)
 		restore_import_file()
 		restore_import_file()
 		self.assertTrue(frappe.db.exists("Import File", name))

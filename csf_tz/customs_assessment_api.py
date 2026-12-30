@@ -10,7 +10,17 @@ def tra_find_supplier_item_alias(supplier=None, product_name=None):
 	product = product_name
 	matches = []
 	if supplier and product:
-		rows = frappe.get_list("Item", filters={"disabled": 0, "supplier_items.supplier": supplier, "supplier_items.custom_tra_assessment_name": product}, fields=["name"], distinct=True, limit_page_length=3)
+		rows = frappe.get_list(
+			"Item",
+			filters={
+				"disabled": 0,
+				"supplier_items.supplier": supplier,
+				"supplier_items.custom_tra_assessment_name": product,
+			},
+			fields=["name"],
+			distinct=True,
+			limit_page_length=3,
+		)
 		for row in rows:
 			if row.name not in matches:
 				matches.append(row.name)
@@ -24,8 +34,28 @@ def tra_save_master_links(payload=None):
 	doc.check_permission("write")
 	if doc.docstatus != 0 or str(doc.modified) != str(payload.get("modified")):
 		frappe.throw("Assessment changed or is no longer a draft. Reload it.")
-	parent_fields = {"supplier":"Supplier","clearing_agent":"Supplier","company":"Company","country_of_last_consignment":"Country","trading_country":"Country","country_of_export":"Country","country_of_destination":"Country","delivery_term":"Incoterm","weight_uom":"UOM","invoice_currency":"Currency","assessment_currency":"Currency","freight_currency":"Currency","insurance_currency":"Currency","other_charges_currency":"Currency","deductions_currency":"Currency"}
-	child_fields = {"customs_items":{"customs_tariff_number":"Customs Tariff Number"},"item_components":{"item_code":"Item","uom":"UOM"},"item_taxes":{"tax_type":"Customs Tax Type","account_head":"Account"}}
+	parent_fields = {
+		"supplier": "Supplier",
+		"clearing_agent": "Supplier",
+		"company": "Company",
+		"country_of_last_consignment": "Country",
+		"trading_country": "Country",
+		"country_of_export": "Country",
+		"country_of_destination": "Country",
+		"delivery_term": "Incoterm",
+		"weight_uom": "UOM",
+		"invoice_currency": "Currency",
+		"assessment_currency": "Currency",
+		"freight_currency": "Currency",
+		"insurance_currency": "Currency",
+		"other_charges_currency": "Currency",
+		"deductions_currency": "Currency",
+	}
+	child_fields = {
+		"customs_items": {"customs_tariff_number": "Customs Tariff Number"},
+		"item_components": {"item_code": "Item", "uom": "UOM"},
+		"item_taxes": {"tax_type": "Customs Tax Type", "account_head": "Account"},
+	}
 	links = payload.get("links") or []
 	for entry in payload.get("create_items") or []:
 		component = None
@@ -46,14 +76,18 @@ def tra_save_master_links(payload=None):
 		item = frappe.new_doc("Item")
 		item.item_code = item_code
 		item.item_name = item_code
-		item.description = (component.model_specification or "") + " " + (component.component_description or "")
+		item.description = (
+			(component.model_specification or "") + " " + (component.component_description or "")
+		)
 		item.item_group = item_group
 		item.stock_uom = uom
 		item.is_stock_item = frappe.utils.cint(entry.get("is_stock_item"))
 		item.is_purchase_item = 1
 		item.insert()
-		links.append({"table":"item_components","row":component.name,"field":"item_code","value":item.name})
-		links.append({"table":"item_components","row":component.name,"field":"uom","value":uom})
+		links.append(
+			{"table": "item_components", "row": component.name, "field": "item_code", "value": item.name}
+		)
+		links.append({"table": "item_components", "row": component.name, "field": "uom", "value": uom})
 	for link in links:
 		table = link.get("table") or ""
 		field = link.get("field")
@@ -75,18 +109,20 @@ def tra_save_master_links(payload=None):
 			master_type = parent_fields[field]
 		master = frappe.get_doc(master_type, value)
 		master.check_permission("read")
-		if master_type in ["Supplier","Item"] and master.disabled:
+		if master_type in ["Supplier", "Item"] and master.disabled:
 			frappe.throw("Disabled master cannot be selected.")
 		if master_type == "Account" and (master.company != doc.company or master.is_group):
 			frappe.throw("Select a ledger account of the assessment company.")
 		target.set(field, value)
 	if payload.get("remember"):
-		for pair in [("supplier","supplier_name"),("clearing_agent","clearing_agent_name")]:
+		for pair in [("supplier", "supplier_name"), ("clearing_agent", "clearing_agent_name")]:
 			if doc.get(pair[0]) and doc.get(pair[1]):
 				supplier = frappe.get_doc("Supplier", doc.get(pair[0]))
 				alias = doc.get(pair[1]).strip()
 				if supplier.custom_tra_assessment_name and supplier.custom_tra_assessment_name != alias:
-					frappe.throw("Supplier already has a different TRA name. Review the existing alias or save without remembering.")
+					frappe.throw(
+						"Supplier already has a different TRA name. Review the existing alias or save without remembering."
+					)
 				if not supplier.custom_tra_assessment_name:
 					supplier.check_permission("write")
 					supplier.custom_tra_assessment_name = alias
@@ -114,12 +150,15 @@ def tra_save_master_links(payload=None):
 							if empty:
 								empty.custom_tra_assessment_name = alias
 							else:
-								item.append("supplier_items", {"supplier":doc.supplier,"custom_tra_assessment_name":alias})
+								item.append(
+									"supplier_items",
+									{"supplier": doc.supplier, "custom_tra_assessment_name": alias},
+								)
 							item.save()
 	doc.save()
 	if frappe.utils.cint(payload.get("remember_tax_defaults")):
 		remember_defaults(doc)
-	return {"name":doc.name}
+	return {"name": doc.name}
 
 
 @frappe.whitelist(methods=["POST"])
@@ -134,15 +173,34 @@ def tra_create_landed_cost_voucher(assessment=None, receipts=None):
 	if assessment.docstatus == 2 or assessment.assessment_stage != "Assessed":
 		frappe.throw("An assessed, non-cancelled customs assessment is required.")
 	missing = []
-	for field in ["company", "supplier", "purchase_order", "import_file", "assessment_currency", "invoice_currency"]:
+	for field in [
+		"company",
+		"supplier",
+		"purchase_order",
+		"import_file",
+		"assessment_currency",
+		"invoice_currency",
+	]:
 		if not assessment.get(field):
 			missing.append(field)
 	if assessment.clearing_agent_name and not assessment.clearing_agent:
 		missing.append("Clearing Agent")
-	for field in ["country_of_last_consignment", "trading_country", "country_of_export", "country_of_destination", "delivery_term", "weight_uom"]:
+	for field in [
+		"country_of_last_consignment",
+		"trading_country",
+		"country_of_export",
+		"country_of_destination",
+		"delivery_term",
+		"weight_uom",
+	]:
 		if not assessment.get(field):
 			missing.append(field)
-	for pair in [("freight_charges","freight_currency"),("insurance","insurance_currency"),("other_charges","other_charges_currency"),("deductions","deductions_currency")]:
+	for pair in [
+		("freight_charges", "freight_currency"),
+		("insurance", "insurance_currency"),
+		("other_charges", "other_charges_currency"),
+		("deductions", "deductions_currency"),
+	]:
 		if frappe.utils.flt(assessment.get(pair[0])) and not assessment.get(pair[1]):
 			missing.append(pair[1])
 	if not assessment.customs_items or not assessment.item_components or not assessment.item_taxes:
@@ -152,12 +210,19 @@ def tra_create_landed_cost_voucher(assessment=None, receipts=None):
 			missing.append("HS code mapping: item " + str(row.customs_item_number))
 	for row in assessment.item_components:
 		if not row.item_code or not row.uom:
-			missing.append("Item and UOM: component " + str(row.customs_item_number) + "/" + str(row.component_number))
+			missing.append(
+				"Item and UOM: component " + str(row.customs_item_number) + "/" + str(row.component_number)
+			)
 	for row in assessment.item_taxes:
 		if not row.tax_type:
 			missing.append("Tax type: row " + str(row.idx))
 		if frappe.utils.flt(row.assessed_amount) > 0:
-			if row.accounting_treatment not in ["Capitalizable","Recoverable","Partially Recoverable","Expense"]:
+			if row.accounting_treatment not in [
+				"Capitalizable",
+				"Recoverable",
+				"Partially Recoverable",
+				"Expense",
+			]:
 				missing.append("Tax classification: row " + str(row.idx))
 			if not row.account_head:
 				missing.append("Tax account: row " + str(row.idx))
@@ -167,7 +232,10 @@ def tra_create_landed_cost_voucher(assessment=None, receipts=None):
 				if account.company != assessment.company or account.is_group:
 					missing.append("Valid company tax account: row " + str(row.idx))
 	if missing:
-		frappe.throw("Complete all required master and transaction mappings before generating a Landed Cost Voucher: " + ", ".join(missing))
+		frappe.throw(
+			"Complete all required master and transaction mappings before generating a Landed Cost Voucher: "
+			+ ", ".join(missing)
+		)
 	po = frappe.get_doc("Purchase Order", assessment.purchase_order)
 	po.check_permission("read")
 	imp = frappe.get_doc("Import File", assessment.import_file)
@@ -183,16 +251,25 @@ def tra_create_landed_cost_voucher(assessment=None, receipts=None):
 	currency = frappe.db.get_value("Company", assessment.company, "default_currency")
 	if currency != assessment.assessment_currency:
 		frappe.throw("Assessment currency must match company currency for automatic landed cost creation.")
-	existing = frappe.get_list("Landed Cost Voucher", filters={"custom_tra_customs_assessment":assessment.name,"docstatus":["!=",2]}, fields=["name"], limit_page_length=2)
+	existing = frappe.get_list(
+		"Landed Cost Voucher",
+		filters={"custom_tra_customs_assessment": assessment.name, "docstatus": ["!=", 2]},
+		fields=["name"],
+		limit_page_length=2,
+	)
 	if existing:
-		return {"name":existing[0].name,"existing":1}
+		return {"name": existing[0].name, "existing": 1}
 	else:
-		if frappe.db.exists("Landed Cost Voucher", {"custom_tra_customs_assessment":assessment.name,"docstatus":["!=",2]}):
+		if frappe.db.exists(
+			"Landed Cost Voucher", {"custom_tra_customs_assessment": assessment.name, "docstatus": ["!=", 2]}
+		):
 			frappe.throw("An existing voucher must be reviewed by an authorized user.")
 		# Existing import expenses require explicit reconciliation before capitalization.
 		for source in ("Purchase Invoice", "Journal Entry", "Landed Cost Voucher"):
 			if frappe.db.exists(source, {"import_file": assessment.import_file, "docstatus": 1}):
-				frappe.throw("Submitted import costs already exist. Reconcile them before creating an assessment voucher.")
+				frappe.throw(
+					"Submitted import costs already exist. Reconcile them before creating an assessment voucher."
+				)
 		receipt_names = frappe.parse_json(receipts or "[]")
 		if not receipt_names or len(receipt_names) != len(set(receipt_names)):
 			frappe.throw("Select distinct submitted Purchase Receipts.")
@@ -215,9 +292,23 @@ def tra_create_landed_cost_voucher(assessment=None, receipts=None):
 		for receipt_name in receipt_names:
 			receipt = frappe.get_doc("Purchase Receipt", receipt_name)
 			receipt.check_permission("read")
-			if receipt.docstatus != 1 or receipt.company != assessment.company or receipt.supplier != assessment.supplier or receipt.is_return:
+			if (
+				receipt.docstatus != 1
+				or receipt.company != assessment.company
+				or receipt.supplier != assessment.supplier
+				or receipt.is_return
+			):
 				frappe.throw("Invalid Purchase Receipt: " + receipt.name)
-			voucher.append("purchase_receipts", {"receipt_document_type":"Purchase Receipt","receipt_document":receipt.name,"supplier":receipt.supplier,"posting_date":receipt.posting_date,"grand_total":receipt.base_grand_total})
+			voucher.append(
+				"purchase_receipts",
+				{
+					"receipt_document_type": "Purchase Receipt",
+					"receipt_document": receipt.name,
+					"supplier": receipt.supplier,
+					"posting_date": receipt.posting_date,
+					"grand_total": receipt.base_grand_total,
+				},
+			)
 			for row in receipt.items:
 				receipt_rows[(receipt.name, row.name)] = row
 				if row.purchase_order != po.name:
@@ -239,14 +330,28 @@ def tra_create_landed_cost_voucher(assessment=None, receipts=None):
 					frappe.throw("Map the landed cost account for tax " + row.tax_type)
 				account = frappe.get_doc("Account", row.account_head)
 				account.check_permission("read")
-				if account.company != assessment.company or account.is_group or account.account_type == "Stock" or account.account_currency != currency:
+				if (
+					account.company != assessment.company
+					or account.is_group
+					or account.account_type == "Stock"
+					or account.account_currency != currency
+				):
 					frappe.throw("Invalid company-currency landed cost account: " + account.name)
 				key = (row.tax_type, row.account_head)
 				charges[key] = charges.get(key, 0) + amount
 		if not charges:
 			frappe.throw("No classified capitalizable customs charges.")
 		for key in charges:
-			voucher.append("taxes", {"expense_account":key[1],"description":"TRA " + key[0] + " / " + assessment.tansad_number,"account_currency":currency,"exchange_rate":1,"amount":charges[key]})
+			voucher.append(
+				"taxes",
+				{
+					"expense_account": key[1],
+					"description": "TRA " + key[0] + " / " + assessment.tansad_number,
+					"account_currency": currency,
+					"exchange_rate": 1,
+					"amount": charges[key],
+				},
+			)
 		voucher.get_items_from_purchase_receipts()
 		if not voucher.items:
 			frappe.throw("No eligible stock or fixed asset receipt items.")
@@ -255,14 +360,20 @@ def tra_create_landed_cost_voucher(assessment=None, receipts=None):
 			source = receipt_rows.get((row.receipt_document, row.purchase_receipt_item))
 			if not source or source.item_code != row.item_code:
 				frappe.throw("Landed cost receipt item cannot be matched to the selected receipt.")
-			allocation_rows.append({
-				"item_code": row.item_code, "uom": source.uom,
-				"qty": source.qty, "amount": row.amount,
-			})
+			allocation_rows.append(
+				{
+					"item_code": row.item_code,
+					"uom": source.uom,
+					"qty": source.qty,
+					"amount": row.amount,
+				}
+			)
 		try:
 			allocations = allocate_by_item(
-				assessment.item_components, assessment.item_taxes,
-				allocation_rows, voucher.items[0].precision("applicable_charges"),
+				assessment.item_components,
+				assessment.item_taxes,
+				allocation_rows,
+				voucher.items[0].precision("applicable_charges"),
 			)
 		except ValueError as exc:
 			frappe.throw(str(exc))
@@ -270,4 +381,4 @@ def tra_create_landed_cost_voucher(assessment=None, receipts=None):
 			row.applicable_charges = float(amount)
 		voucher.insert()
 		voucher.validate_applicable_charges_for_item()
-		return {"name":voucher.name,"existing":0}
+		return {"name": voucher.name, "existing": 0}
