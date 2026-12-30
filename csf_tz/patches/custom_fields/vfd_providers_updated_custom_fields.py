@@ -1,3 +1,4 @@
+import frappe
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
 
@@ -220,5 +221,11 @@ def execute():
 			},
 		],
 	}
+
+	if "vfd_tz" in frappe.get_installed_apps():
+		# vfd_tz links this field to its own VFD Invoice Posting Info and owns it where installed.
+		fields["Sales Invoice"] = [
+			field for field in fields["Sales Invoice"] if field["fieldname"] != "vfd_posting_info"
+		]
 
 	create_custom_fields(fields, update=True)
