@@ -55,6 +55,17 @@ def generate_tra_vfd(
 	if sinv_doc.is_not_vfd_invoice or sinv_doc.vfd_status == "Success" or sinv_doc.is_return == 1:
 		return
 
+	if company_posts_through_vfd_tz(sinv_doc.company):
+		if caller == "Frontend":
+			frappe.throw(
+				_(
+					"{0} has an active VFD Registration, so vfd_tz sends its invoices directly to TRA."
+					" Sending through a VFD Provider as well would report the invoice twice."
+				).format(frappe.bold(sinv_doc.company)),
+				title=_("VFD Handled by vfd_tz"),
+			)
+		return
+
 	vfd_provider = get_company_vfd_provider(sinv_doc.company)
 	if not vfd_provider:
 		return
@@ -76,6 +87,16 @@ def generate_tra_vfd(
 		}
 
 	return post_fiscal_receipt(doc=sinv_doc, method=method)
+
+
+def company_posts_through_vfd_tz(company):
+	"""Whether vfd_tz posts this company's invoices to TRA, so csf_tz must not send them too."""
+	if "vfd_tz" not in frappe.get_installed_apps():
+		return False
+
+	return bool(
+		frappe.db.exists("VFD Registration", {"company": company, "docstatus": 1, "r_status": "Active"})
+	)
 
 
 def get_company_vfd_provider(company):
@@ -138,6 +159,9 @@ def posting_all_vfd_invoices():
 
 	companies = frappe.get_all("Company", pluck="name")
 	for company in companies:
+		if company_posts_through_vfd_tz(company):
+			continue
+
 		comp_vfd_provider = None
 		if frappe.db.exists("Company VFD Provider", company):
 			comp_vfd_provider = frappe.get_cached_doc("Company VFD Provider", company)
