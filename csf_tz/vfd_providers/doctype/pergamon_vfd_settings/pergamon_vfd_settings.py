@@ -684,7 +684,7 @@ def fetch_pergamon_zreport(company, report_date):
 		body = response.json()
 	except ValueError:
 		frappe.throw(_("Pergamon returned a non-JSON Z Report response"))
-	if not isinstance(body, (dict, list)):
+	if not isinstance(body, dict | list):
 		frappe.throw(_("Pergamon returned an unexpected Z Report response"))
 	amount, count = get_zreport_totals(body)
 	# Use fiscal submission date; invoice posting_date may differ.
@@ -799,7 +799,7 @@ def fetch_pergamon_periodic_report(company, from_date, to_date):
 		body = response.json()
 	except ValueError:
 		frappe.throw(_("Pergamon returned a non-JSON periodic report response"))
-	if not isinstance(body, (dict, list)):
+	if not isinstance(body, dict | list):
 		frappe.throw(_("Pergamon returned an unexpected periodic report response"))
 
 	amount, count = get_zreport_totals(body)
