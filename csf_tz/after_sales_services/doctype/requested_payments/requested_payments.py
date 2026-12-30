@@ -10,6 +10,7 @@ import frappe
 from erpnext.accounts.doctype.budget.budget import validate_expense_against_budget
 from erpnext.accounts.general_ledger import process_gl_map, save_entries
 from erpnext.accounts.utils import (
+	create_payment_ledger_entry,
 	get_account_currency,
 	get_fiscal_years,
 )
@@ -552,6 +553,7 @@ def make_gl_entries(
 		if not cancel:
 			gl_map = process_gl_map(gl_map, merge_entries)
 			if gl_map and len(gl_map) > 1:
+				create_payment_ledger_entry(gl_map, cancel=0)
 				save_entries(gl_map, adv_adj, update_outstanding, from_repost)
 			else:
 				frappe.throw(
@@ -560,6 +562,7 @@ def make_gl_entries(
 					)
 				)
 		else:
+			create_payment_ledger_entry(gl_map, cancel=1)
 			delete_gl_entries(gl_map, adv_adj=adv_adj, update_outstanding=update_outstanding)
 
 
