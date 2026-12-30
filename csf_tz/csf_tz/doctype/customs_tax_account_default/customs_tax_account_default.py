@@ -10,7 +10,9 @@ class CustomsTaxAccountDefault(Document):
 		account.check_permission("read")
 		if account.company != self.company or account.is_group or account.disabled:
 			frappe.throw("Select an enabled ledger account belonging to the company.")
-		if frappe.db.exists(self.doctype, {"company": self.company, "tax_type": self.tax_type, "name": ["!=", self.name]}):
+		if frappe.db.exists(
+			self.doctype, {"company": self.company, "tax_type": self.tax_type, "name": ["!=", self.name]}
+		):
 			frappe.throw("A default already exists for this company and tax type.")
 
 	def autoname(self):

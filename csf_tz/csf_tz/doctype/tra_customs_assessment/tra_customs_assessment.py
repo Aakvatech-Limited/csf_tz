@@ -43,12 +43,20 @@ class TRACustomsAssessment(Document):
 			row.total_taxes = 0
 			row.customs_value_difference = 0
 			if has_assessed and has_declared:
-				row.customs_value_difference = frappe.utils.flt(row.assessed_customs_value) - frappe.utils.flt(row.declared_customs_value)
-			doc.total_declared_customs_value = doc.total_declared_customs_value + frappe.utils.flt(row.declared_customs_value)
-			doc.total_assessed_customs_value = doc.total_assessed_customs_value + frappe.utils.flt(row.assessed_customs_value)
+				row.customs_value_difference = frappe.utils.flt(
+					row.assessed_customs_value
+				) - frappe.utils.flt(row.declared_customs_value)
+			doc.total_declared_customs_value = doc.total_declared_customs_value + frappe.utils.flt(
+				row.declared_customs_value
+			)
+			doc.total_assessed_customs_value = doc.total_assessed_customs_value + frappe.utils.flt(
+				row.assessed_customs_value
+			)
 		doc.customs_valuation_difference = 0
 		if has_assessed and has_declared:
-			doc.customs_valuation_difference = doc.total_assessed_customs_value - doc.total_declared_customs_value
+			doc.customs_valuation_difference = (
+				doc.total_assessed_customs_value - doc.total_declared_customs_value
+			)
 		component_keys = []
 		invoice_total = 0
 		for row in doc.item_components:
@@ -121,17 +129,33 @@ class TRACustomsAssessment(Document):
 			states.append(row.valuation_state)
 			if row.currency != doc.assessment_currency:
 				frappe.throw("Valuation currency must match assessment currency.")
-			if row.valuation_state == "Assessed" and abs(frappe.utils.flt(row.total_customs_value) - doc.total_assessed_customs_value) > 0.005:
+			if (
+				row.valuation_state == "Assessed"
+				and abs(frappe.utils.flt(row.total_customs_value) - doc.total_assessed_customs_value) > 0.005
+			):
 				warnings.append("Assessed header and item customs values differ.")
-		if frappe.utils.cint(doc.number_of_items) > 0 and frappe.utils.cint(doc.number_of_items) != len(doc.customs_items):
+		if frappe.utils.cint(doc.number_of_items) > 0 and frappe.utils.cint(doc.number_of_items) != len(
+			doc.customs_items
+		):
 			warnings.append("Declared item count differs from captured items.")
-		if has_declared and doc.item_components and abs(invoice_total - frappe.utils.flt(doc.total_invoice_value)) > 0.01:
+		if (
+			has_declared
+			and doc.item_components
+			and abs(invoice_total - frappe.utils.flt(doc.total_invoice_value)) > 0.01
+		):
 			warnings.append("Declared component invoice prices differ from invoice total.")
 		if has_declared and not has_assessed:
 			doc.total_assessed_customs_value = 0
 		if has_assessed and not doc.customs_items:
 			warnings.append("Assessed valuation exists but no customs items have been captured.")
 		for row in doc.related_transactions:
-			if row.reference_doctype not in ["Purchase Invoice", "Purchase Receipt", "Foreign Import Transaction", "Landed Cost Voucher", "Payment Entry", "Journal Entry"]:
+			if row.reference_doctype not in [
+				"Purchase Invoice",
+				"Purchase Receipt",
+				"Foreign Import Transaction",
+				"Landed Cost Voucher",
+				"Payment Entry",
+				"Journal Entry",
+			]:
 				frappe.throw("Unsupported reference document type.")
 		doc.verification_warnings = "\n".join(warnings)

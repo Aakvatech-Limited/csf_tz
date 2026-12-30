@@ -29,8 +29,10 @@ def extract_pdf(file_name):
 			count += len(words)
 			if count > 200000:
 				frappe.throw("PDF text exceeds extraction limit.")
-			pages.append([
-				{"x": w["x0"] * 595 / page.width, "y": w["bottom"] * 842 / page.height, "s": w["text"]}
-				for w in words
-			])
+			pages.append(
+				[
+					{"x": w["x0"] * 595 / page.width, "y": w["bottom"] * 842 / page.height, "s": w["text"]}
+					for w in words
+				]
+			)
 	return pages

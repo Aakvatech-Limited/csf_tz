@@ -1,7 +1,7 @@
 """Allocate capitalizable customs taxes to the corresponding receipt products."""
 
 from collections import defaultdict
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import ROUND_HALF_UP, Decimal
 
 
 def decimal(value):
@@ -86,5 +86,7 @@ def allocate_by_item(components, taxes, receipt_items, precision=2):
 			result[index] += share
 	expected = sum(item_taxes.values()).quantize(unit, rounding=ROUND_HALF_UP)
 	if sum(result) != expected:
-		raise ValueError("Customs item allocations do not match total capitalizable taxes at currency precision.")
+		raise ValueError(
+			"Customs item allocations do not match total capitalizable taxes at currency precision."
+		)
 	return result

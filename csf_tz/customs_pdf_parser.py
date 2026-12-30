@@ -28,7 +28,8 @@ def declared_item_count(words):
 				right = word["x0"]
 				break
 	candidates = [
-		word for word in words
+		word
+		for word in words
 		if left <= word["x0"] < right
 		and 2 < word["top"] - header["top"] <= 23
 		and re.fullmatch(r"[1-9]\d{0,3}", word["text"])
@@ -64,6 +65,8 @@ def inspect_pdf(stream):
 		count = declared_item_count(first.extract_words())
 		numbers = []
 		for page in pdf.pages:
-			numbers.extend(int(n) for n in re.findall(r"\bItem\s+No\.?\s*(\d+)\b", page.extract_text() or "", re.I))
+			numbers.extend(
+				int(n) for n in re.findall(r"\bItem\s+No\.?\s*(\d+)\b", page.extract_text() or "", re.I)
+			)
 		verify_item_numbers(count, numbers)
 		return {"number_of_items": count, "item_numbers": numbers}

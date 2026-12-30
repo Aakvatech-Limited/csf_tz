@@ -42,26 +42,39 @@ def remember_defaults(doc):
 		frappe.throw("Permission to create Customs Tax Account Default is required.", frappe.PermissionError)
 	choices = {}
 	for row in doc.item_taxes:
-		if not row.account_head or row.accounting_treatment not in ("Capitalizable", "Recoverable", "Expense", "Review"):
+		if not row.account_head or row.accounting_treatment not in (
+			"Capitalizable",
+			"Recoverable",
+			"Expense",
+			"Review",
+		):
 			continue
 		choice = (row.account_head, row.accounting_treatment)
 		if row.tax_type in choices and choices[row.tax_type] != choice:
-			frappe.throw("Conflicting defaults for the same customs tax type. Save without remembering defaults.")
+			frappe.throw(
+				"Conflicting defaults for the same customs tax type. Save without remembering defaults."
+			)
 		choices[row.tax_type] = choice
 	# Serialize first-time default establishment within each company.
 	frappe.db.get_value("Company", doc.company, "name", for_update=True)
 	for tax_type, (account, treatment) in choices.items():
-		existing = frappe.db.get_value(DEFAULT_DOCTYPE, {"company": doc.company, "tax_type": tax_type}, "name")
+		existing = frappe.db.get_value(
+			DEFAULT_DOCTYPE, {"company": doc.company, "tax_type": tax_type}, "name"
+		)
 		if existing:
 			default = frappe.get_doc(DEFAULT_DOCTYPE, existing)
 			default.check_permission("read")
 			if (default.account_head, default.accounting_treatment) != (account, treatment):
-				frappe.throw("A different company tax default exists. Edit the default master explicitly or save without remembering.")
+				frappe.throw(
+					"A different company tax default exists. Edit the default master explicitly or save without remembering."
+				)
 			continue
-		frappe.get_doc({
-			"doctype": DEFAULT_DOCTYPE,
-			"company": doc.company,
-			"tax_type": tax_type,
-			"account_head": account,
-			"accounting_treatment": treatment,
-		}).insert()
+		frappe.get_doc(
+			{
+				"doctype": DEFAULT_DOCTYPE,
+				"company": doc.company,
+				"tax_type": tax_type,
+				"account_head": account,
+				"accounting_treatment": treatment,
+			}
+		).insert()
